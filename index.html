@@ -1,79 +1,103 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <title>¿Quieres ser mi San Valentín?</title>
-  <style>
-    body {
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: #ff9acb; /* fondo rosado */
-      font-family: Arial, Helvetica, sans-serif;
-    }
+<meta charset="UTF-8">
+<title>¿Quieres ser mi San Valentín?</title>
 
-    .card {
-      background: white;
-      padding: 30px 40px;
-      border-radius: 20px;
-      text-align: center;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-      max-width: 400px;
-    }
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#ffb6c1;
+  font-family: Arial, sans-serif;
+}
 
-    h1 {
-      margin-top: 0;
-      font-size: 28px;
-    }
+.card{
+  background:white;
+  padding:25px;
+  border-radius:20px;
+  text-align:center;
+  width:300px;
+  box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
 
-    p {
-      font-size: 18px;
-    }
+img{
+  width:200px;
+  border-radius:15px;
+}
 
-    button {
-      margin: 10px;
-      padding: 12px 25px;
-      border: none;
-      border-radius: 25px;
-      font-size: 16px;
-      cursor: pointer;
-    }
+h1{
+  font-size:22px;
+}
 
-    #si {
-      background: #ff4fa3;
-      color: white;
-    }
+button{
+  border:none;
+  padding:10px 20px;
+  border-radius:10px;
+  cursor:pointer;
+  font-size:16px;
+  margin:10px;
+}
 
-    #no {
-      background: #ddd;
-    }
-  </style>
+#si{
+  background:#ff4fa3;
+  color:white;
+}
+
+#no{
+  background:#ddd;
+}
+
+</style>
 </head>
+
 <body>
 
-  <div class="card">
-    <h1>💖 ¿Quieres ser mi San Valentín? 💖</h1>
-    <p>Prometo chocolates, risas y mucho cariño 😌</p>
+<div class="card">
+  <img id="foto" src="https://media.tenor.com/0AVbKGY_MxMAAAAC/bear-love.gif">
+  <h1>💖 ¿Quieres ser mi San Valentín? 💖</h1>
 
-    <button id="si" onclick="aceptar()">Sí 💕</button>
-    <button id="no" onmouseover="moverNo()">No 😢</button>
+  <div>
+    <button id="si" onclick="aceptar()">Sí 💘</button>
+    <button id="no" onclick="rechazar()">No 😅</button>
   </div>
+</div>
 
-  <script>
-    function aceptar() {
-      alert("Sabía que dirías que sí 💘🥹");
-    }
+<script>
+let size = 16;
+let intento = 0;
 
-    function moverNo() {
-      const btn = document.getElementById("no");
-      const x = Math.random() * 200 - 100;
-      const y = Math.random() * 200 - 100;
-      btn.style.transform = `translate(${x}px, ${y}px)`;
-    }
-  </script>
+const fotosNo = [
+"https://media.tenor.com/9I6Y6Z0K6ZQAAAAC/bear-sad.gif",
+"https://media.tenor.com/YTw87WdiaasAAAAC/tkthao219-bubududu.gif",
+"https://media.tenor.com/zGm5acSjHCIAAAAC/bear-cry.gif",
+"https://media.tenor.com/2roX3uxz_68AAAAC/bears-hug.gif"
+];
+
+const fotoSi = "https://media.tenor.com/l7z1q1GZPq0AAAAC/bear-kiss.gif";
+
+function rechazar(){
+  intento++;
+  size += 8;
+  document.getElementById("si").style.fontSize = size + "px";
+
+  const img = document.getElementById("foto");
+  img.src = fotosNo[intento % fotosNo.length];
+}
+
+function aceptar(){
+  document.getElementById("foto").src = fotoSi;
+
+  document.querySelector(".card").innerHTML = `
+    <img src="${fotoSi}">
+    <h1>💖 Bueno, nos vemos el 14 mi amor 💖</h1>
+    <p>Te amo mucho mamita mía 🥺🐻</p>
+  `;
+}
+</script>
 
 </body>
 </html>
